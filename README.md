@@ -55,14 +55,8 @@ skills remove --global
 
 # General skills
 npx skills add https://github.com/forrestchang/andrej-karpathy-skills --skill karpathy-guidelines
+npx skills add https://github.com/dietrichgebert/ponytail --skill ponytail
 npx skills add https://github.com/anthropics/skills --skill skill-creator
-npx skills add https://github.com/obra/episodic-memory --skill remembering-conversations
-
-# Workflow-specific skills
-npx skills add https://github.com/obra/superpowers --skill using-superpowers
-
-npx skills add https://github.com/obra/superpowers --skill using-git-worktrees
-npx skills add https://github.com/trailofbits/skills --skill ask-questions-if-underspecified
 
 # Domain-specific skills (as needed)
 npx skills add https://github.com/dammyjay93/interface-design --skill interface-design
