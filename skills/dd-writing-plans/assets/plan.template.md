@@ -13,4 +13,4 @@
 - [ ] Task 3
 
 ## Verification
-<!-- How to confirm the plan is complete -->
+<!-- Commands to run and the expected result. Results are reported, not saved to files. -->

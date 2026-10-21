@@ -9,7 +9,7 @@ description: Design/spec workflow — start from an idea or existing GitHub Issu
 
 **Interview:**: Invoke the `grilling` and `brainstorming` skills seeded with the context below.  Use the `question`, `AskUserQuestion`, `clarify`, `request_user_input`, or equivalent tool to interview the user, one question at a time (pause in between each question). For each question, provide a recommendation and why. After the `grilling` and `brainstorming` skills reach shared understanding and are satisfied the requirements are clear, proceed to generate the design/spec.
 
-**Render:**: Fill `assets/spec.template.md` into the final body (use `▼` between sections). Write to a temp file.
+**Render:**: Fill `assets/spec.template.md` into the final body (use `▼` between sections). Write to a temp file. The spec is the only artifact; don't add appendices meant to be copied into repo files.
 
 **Review:**: Spawn a sub-agent to quickly review the temp spec file, passing it the original user input, a summary of the interview questions and answers, and the temp file path. Weigh each recommendation it returns, then decide per item whether to revise the spec.
 
