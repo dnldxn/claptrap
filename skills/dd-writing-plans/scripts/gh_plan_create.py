@@ -110,8 +110,11 @@ def ensure_plan_label(owner: str, repo: str) -> None:
         )
 
 
-def ensure_parent_issue_exists(parent_number: int) -> None:
-    gh(["issue", "view", str(parent_number), "--json", "number", "--jq", ".number"])
+def parent_issue_title(parent_number: int) -> str:
+    title = gh(["issue", "view", str(parent_number), "--json", "title", "--jq", ".title"])
+    if not title:
+        die(f"cannot determine title for parent spec #{parent_number}")
+    return title
 
 
 def get_issue_database_id(owner: str, repo: str, issue_number: int) -> str:
@@ -161,8 +164,8 @@ def create_plan(title: str | None, body: str | None, parent: str, existing_issue
     parent_number = parse_parent(parent, owner, repo)
     print(f"Repo: {owner}/{repo}", file=sys.stderr)
     print(f"Parent spec: #{parent_number}", file=sys.stderr)
+    spec_title = parent_issue_title(parent_number)
     ensure_plan_label(owner, repo)
-    ensure_parent_issue_exists(parent_number)
 
     if existing_issue is not None:
         issue_number = existing_issue
@@ -173,6 +176,9 @@ def create_plan(title: str | None, body: str | None, parent: str, existing_issue
             die("--title and --body-file/--body-text are required unless --issue is provided")
         if not Path(body).exists():
             die(f"body file does not exist: {body}")
+        prefix = f"{spec_title} — "
+        if not title.startswith(prefix):
+            title = prefix + title
         created = gh(["issue", "create", "--title", title, "--body-file", body])
         issue_number = parse_issue_number(created)
         issue_url = parse_issue_url(created)
@@ -200,7 +206,7 @@ def body_file_from_args(args: argparse.Namespace) -> tuple[str | None, bool]:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--title")
+    parser.add_argument("--title", help="plan title, automatically prefixed with the parent spec title")
     parser.add_argument("--parent", required=True, help="parent spec issue number, #number, or issue URL")
     parser.add_argument("--issue", type=int, help="existing plan issue number to resume after partial failure")
     body_group = parser.add_mutually_exclusive_group()
